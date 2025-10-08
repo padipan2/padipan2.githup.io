@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อุปกรณ์คอมพิวเตอร์เบื้องต้น - ป.1 by ครูเจอาร์</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Kanit', 'Sarabun', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff8c00, #ff6b35);
+            min-height: 100%;
+            color: #333;
+        }
+        
+        html, body {
+            height: 100%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: calc(100% - 80px);
+        }
+        
+        .header {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8);
+            color: #ff8c00;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(255, 140, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            margin: 10px 0 0 0;
+            color: #ffb366;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 3px solid #ff8c00;
+        }
+        
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .device-card {
+            background: linear-gradient(135deg, #fff5e6, #ffe0cc);
+            border: 3px solid #ff8c00;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .device-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 140, 0, 0.3);
+        }
+        
+        .device-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .device-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .device-description {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .quiz-section {
+            background: linear-gradient(135deg, #333, #1a1a1a);
+            color: white;
+            border: 3px solid #ff8c00;
+        }
+        
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-header h2 {
+            color: #ff8c00;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .question-container {
+            background: rgba(255, 140, 0, 0.1);
+            border: 2px solid #ff8c00;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #ff8c00;
+            font-weight: bold;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .option {
+            background: #ff8c00;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .option:hover {
+            background: #ff6b35;
+            transform: scale(1.05);
+        }
+        
+        .option.correct {
+            background: #28a745;
+            animation: correctAnswer 0.6s ease;
+        }
+        
+        .option.incorrect {
+            background: #dc3545;
+            animation: incorrectAnswer 0.6s ease;
+        }
+        
+        @keyframes correctAnswer {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes incorrectAnswer {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+            100% { transform: translateX(0); }
+        }
+        
+        .result {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .result.correct {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+            border: 2px solid #28a745;
+        }
+        
+        .result.incorrect {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+            border: 2px solid #dc3545;
+        }
+        
+        .quiz-score {
+            text-align: center;
+            background: rgba(255, 140, 0, 0.2);
+            border: 2px solid #ff8c00;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .score-text {
+            font-size: 1.5rem;
+            color: #ff8c00;
+            font-weight: bold;
+        }
+        
+        .restart-btn {
+            background: #ff8c00;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s ease;
+        }
+        
+        .restart-btn:hover {
+            background: #ff6b35;
+        }
+        
+        .footer {
+            background: #333;
+            color: #ff8c00;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 1.1rem;
+        }
+        
+        .section-title {
+            color: #333;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 140, 0, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .device-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖥️ อุปกรณ์คอมพิวเตอร์เบื้องต้น</h1>
+            <p>สำหรับนักเรียนชั้นประถมศึกษาปีที่ 1 จัดทำโดย ครูปฎิภาณ พานทอง </p>
+        </div>
+        
+        <div class="content-section">
+            <h2 class="section-title">รู้จักอุปกรณ์คอมพิวเตอร์</h2>
+            <div class="device-grid">
+                <div class="device-card">
+                    <span class="device-icon">🖥️</span>
+                    <div class="device-name">จอภาพ (Monitor)</div>
+                    <div class="device-description">ใช้สำหรับแสดงภาพและข้อความ เหมือนจอโทรทัศน์</div>
+                </div>
+                
+                <div class="device-card">
+                    <span class="device-icon">⌨️</span>
+                    <div class="device-name">แป้นพิมพ์ (Keyboard)</div>
+                    <div class="device-description">ใช้สำหรับพิมพ์ตัวอักษรและตัวเลข</div>
+                </div>
+                
+                <div class="device-card">
+                    <span class="device-icon">🖱️</span>
+                    <div class="device-name">เมาส์ (Mouse)</div>
+                    <div class="device-description">ใช้สำหรับชี้และคลิกบนหน้าจอ</div>
+                </div>
+                
+                <div class="device-card">
+                    <span class="device-icon">💻</span>
+                    <div class="device-name">เครื่องคอมพิวเตอร์</div>
+                    <div class="device-description">สมองของคอมพิวเตอร์ที่ทำงานทั้งหมด</div>
+                </div>
+                
+                <div class="device-card">
+                    <span class="device-icon">🔊</span>
+                    <div class="device-name">ลำโพง (Speaker)</div>
+                    <div class="device-description">ใช้สำหรับเล่นเสียงและเพลง</div>
+                </div>
+                
+                <div class="device-card">
+                    <span class="device-icon">🖨️</span>
+                    <div class="device-name">เครื่องพิมพ์ (Printer)</div>
+                    <div class="device-description">ใช้สำหรับพิมพ์เอกสารออกมาเป็นกระดาษ</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section quiz-section">
+            <div class="quiz-header">
+                <h2>🎮 เกมตอบคำถาม</h2>
+                <p>มาทดสอบความรู้เรื่องอุปกรณ์คอมพิวเตอร์กันเถอะ!</p>
+            </div>
+            
+            <div id="quiz-container">
+                <!-- Questions will be generated here -->
+            </div>
+            
+            <div id="quiz-score" class="quiz-score" style="display: none;">
+                <div class="score-text" id="score-text"></div>
+                <button class="restart-btn" onclick="restartQuiz()">เล่นใหม่อีกครั้ง</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        จัดทำโดย คุณครูปฎิภาณ พานทอง แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "อุปกรณ์ใดใช้สำหรับแสดงภาพบนคอมพิวเตอร์?",
+                options: ["แป้นพิมพ์", "จอภาพ", "เมาส์", "ลำโพง"],
+                correct: 1,
+                explanation: "จอภาพ (Monitor) ใช้สำหรับแสดงภาพและข้อความ เหมือนจอโทรทัศน์"
+            },
+            {
+                question: "เมาส์ใช้ทำอะไร?",
+                options: ["พิมพ์ตัวอักษร", "ชี้และคลิก", "เล่นเสียง", "พิมพ์เอกสาร"],
+                correct: 1,
+                explanation: "เมาส์ใช้สำหรับชี้และคลิกบนหน้าจอคอมพิวเตอร์"
+            },
+            {
+                question: "อุปกรณ์ใดใช้สำหรับพิมพ์ตัวอักษร?",
+                options: ["เมาส์", "ลำโพง", "แป้นพิมพ์", "จอภาพ"],
+                correct: 2,
+                explanation: "แป้นพิมพ์ (Keyboard) ใช้สำหรับพิมพ์ตัวอักษรและตัวเลข"
+            },
+            {
+                question: "ลำโพงใช้ทำอะไร?",
+                options: ["แสดงภาพ", "เล่นเสียง", "พิมพ์เอกสาร", "ชี้และคลิก"],
+                correct: 1,
+                explanation: "ลำโพง (Speaker) ใช้สำหรับเล่นเสียงและเพลง"
+            },
+            {
+                question: "เครื่องพิมพ์ใช้ทำอะไร?",
+                options: ["เล่นเกม", "ดูหนัง", "พิมพ์เอกสาร", "ฟังเพลง"],
+                correct: 2,
+                explanation: "เครื่องพิมพ์ (Printer) ใช้สำหรับพิมพ์เอกสารออกมาเป็นกระดาษ"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            if (currentQuestion >= questions.length) {
+                showFinalScore();
+                return;
+            }
+
+            const question = questions[currentQuestion];
+            const container = document.getElementById('quiz-container');
+            
+            container.innerHTML = `
+                <div class="question-container">
+                    <div class="question">
+                        คำถามที่ ${currentQuestion + 1}: ${question.question}
+                    </div>
+                    <div class="options">
+                        ${question.options.map((option, index) => 
+                            `<button class="option" onclick="selectAnswer(${index})">${option}</button>`
+                        ).join('')}
+                    </div>
+                    <div id="result-${currentQuestion}" class="result" style="display: none;"></div>
+                </div>
+            `;
+            answered = false;
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (answered) return;
+            
+            answered = true;
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            const resultDiv = document.getElementById(`result-${currentQuestion}`);
+            
+            options.forEach((option, index) => {
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.correct) {
+                    option.classList.add('incorrect');
+                }
+                option.disabled = true;
+            });
+            
+            if (selectedIndex === question.correct) {
+                score++;
+                resultDiv.innerHTML = `
+                    <div>🎉 ถูกต้อง! ${question.explanation}</div>
+                `;
+                resultDiv.className = 'result correct';
+            } else {
+                resultDiv.innerHTML = `
+                    <div>❌ ผิด! คำตอบที่ถูกคือ "${question.options[question.correct]}"</div>
+                    <div style="margin-top: 10px;">${question.explanation}</div>
+                `;
+                resultDiv.className = 'result incorrect';
+            }
+            
+            resultDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                currentQuestion++;
+                loadQuestion();
+            }, 3000);
+        }
+
+        function showFinalScore() {
+            const container = document.getElementById('quiz-container');
+            const scoreSection = document.getElementById('quiz-score');
+            const scoreText = document.getElementById('score-text');
+            
+            container.style.display = 'none';
+            
+            let message = '';
+            if (score === 5) {
+                message = '🏆 ยอดเยี่ยม! คุณตอบถูกทั้งหมด!';
+            } else if (score >= 3) {
+                message = '👏 เก่งมาก! คุณตอบถูกเกินครึ่ง!';
+            } else {
+                message = '💪 ไม่เป็นไร ลองใหม่อีกครั้งนะ!';
+            }
+            
+            scoreText.innerHTML = `
+                ${message}<br>
+                คะแนนของคุณ: ${score}/5 คะแนน
+            `;
+            
+            scoreSection.style.display = 'block';
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('quiz-score').style.display = 'none';
+            
+            loadQuestion();
+        }
+
+        // Initialize quiz
+        loadQuestion();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98b272c5e00545be',t:'MTc1OTg5MzA2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
